@@ -1,32 +1,54 @@
 # Quick Start Guide
 
-## Installation (One-time setup)
+## Setup (One-time)
 
-```bash
-pip install tensorflow scikit-learn pandas numpy tqdm
+### On Windows:
+```powershell
+.\setup.ps1
 ```
 
-## Running the Model
-
-### Simplest Usage (TCR Split, 5 runs)
+### On Linux/Mac:
 ```bash
-python bap.py --split tcr --runs 5
+chmod +x setup.sh
+./setup.sh
 ```
 
-### Run Both Splits (TCR and Epitope)
+### Manual Setup:
+```bash
+python3 -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1
+# Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Running Experiments
+
+### Quick Test (2-5 minutes)
+Test the pipeline with a single run on TCR split:
+```bash
+python bap.py --split tcr --runs 1
+```
+
+### Full Experiment (40-50 minutes on GPU)
+Run all 5 folds × 5 runs across both splits (50 models total):
 ```bash
 python bap.py --split both --runs 5
 ```
 
-### Epitope Split Only
-```bash
-python bap.py --split epi --runs 5
-```
+### Specific Split Tests
+- TCR split only: `python bap.py --split tcr --runs 5`
+- Epitope split only: `python bap.py --split epitope --runs 5`
 
-### Single Test Run (quick validation)
-```bash
-python bap.py --split tcr --runs 1
-```
+## Command-Line Arguments
+
+- `--split`: Choose data splitting strategy
+  - `tcr` - TCR split (divide unique TCRs into 5 groups)
+  - `epitope` - Epitope split (divide unique epitopes into 5 groups)
+  - `both` - Run both splits sequentially (default)
+  
+- `--runs`: Number of independent training runs (default: 5)
+  - Each run trains on all 5 folds
+  - Results aggregated across all runs
 
 ## Expected Output
 

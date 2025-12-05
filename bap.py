@@ -16,7 +16,7 @@ import tensorflow as tf
 from numpy import mean, std
 from tensorflow import keras
 from tensorflow.keras.models import Sequential, Model
-from tensorflow.keras.layers import Dense, Dropout, Input, BatchNormalization, concatenate
+from tensorflow.keras.layers import Dense, Dropout, Input, BatchNormalization, concatenate, Activation
 from sklearn.metrics import (
     accuracy_score, roc_auc_score, precision_score, 
     recall_score, f1_score, precision_recall_fscore_support
@@ -193,21 +193,21 @@ def build_model(X1_train_shape, X2_train_shape):
     x = Dense(128, kernel_initializer='he_uniform')(inputA)
     x = BatchNormalization()(x)
     x = Dropout(0.3)(x)
-    x = tf.nn.relu(x)
+    x = Activation('relu')(x)
     x = Dense(64, kernel_initializer='he_uniform')(x)
     x = BatchNormalization()(x)
     x = Dropout(0.3)(x)
-    x = tf.nn.relu(x)
+    x = Activation('relu')(x)
     
     # Epitope processing branch
     y = Dense(128, kernel_initializer='he_uniform')(inputB)
     y = BatchNormalization()(y)
     y = Dropout(0.3)(y)
-    y = tf.nn.relu(y)
+    y = Activation('relu')(y)
     y = Dense(64, kernel_initializer='he_uniform')(y)
     y = BatchNormalization()(y)
     y = Dropout(0.3)(y)
-    y = tf.nn.relu(y)
+    y = Activation('relu')(y)
     
     # Concatenate the two branches
     combined = concatenate([x, y])
@@ -216,11 +216,11 @@ def build_model(X1_train_shape, X2_train_shape):
     z = Dense(128, kernel_initializer='he_uniform')(combined)
     z = BatchNormalization()(z)
     z = Dropout(0.3)(z)
-    z = tf.nn.relu(z)
+    z = Activation('relu')(z)
     z = Dense(64)(z)
     z = BatchNormalization()(z)
     z = Dropout(0.2)(z)
-    z = tf.nn.relu(z)
+    z = Activation('relu')(z)
     z = Dense(1, activation='sigmoid')(z)
     
     # Create model

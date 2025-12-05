@@ -2,6 +2,24 @@
 
 A neural network-based approach to predict binding affinity between T-cell receptors (TCRs) and epitopes using sequence encoding and dual-input neural networks.
 
+## Quick Start
+
+**For a quick setup:**
+
+### Windows:
+```powershell
+.\setup.ps1
+python bap.py --split tcr --runs 1  # Quick test
+```
+
+### Linux/Mac:
+```bash
+./setup.sh
+python bap.py --split tcr --runs 1  # Quick test
+```
+
+See [QUICKSTART.md](QUICKSTART.md) for detailed usage instructions.
+
 ## Overview
 
 This implementation follows the ATM-TCR paper methodology for evaluating model performance on novel TCRs and epitopes. The model uses:
@@ -15,12 +33,16 @@ This implementation follows the ATM-TCR paper methodology for evaluating model p
 ```
 PROJECT/
 ├── bap.py                              # Main implementation
+├── requirements.txt                    # Python dependencies
+├── setup.ps1                           # Windows setup script
+├── setup.sh                            # Linux/Mac setup script
+├── QUICKSTART.md                       # Quick start guide
+├── README.md                           # This file
 ├── BindingAffinityPrediction/
 │   └── TCREpitopePairs.csv            # Dataset with 300,016 TCR-epitope pairs
-├── data/
-│   ├── train_vocab.txt                 # Vocabulary from training data
-│   └── heldout_vocab.txt               # Vocabulary from held-out data
-└── README.md                           # This file
+└── data/
+    ├── train_vocab.txt                 # Vocabulary from training data
+    └── heldout_vocab.txt               # Vocabulary from held-out data
 ```
 
 ## Data Format
