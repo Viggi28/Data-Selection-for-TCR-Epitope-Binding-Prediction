@@ -6,6 +6,12 @@ Write-Host "TCR-Epitope Binding Prediction Setup" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
+# Change to script directory
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $ScriptDir
+Write-Host "Working directory: $ScriptDir" -ForegroundColor Yellow
+Write-Host ""
+
 # Check if Python is installed
 Write-Host "Checking Python installation..." -ForegroundColor Yellow
 python --version
